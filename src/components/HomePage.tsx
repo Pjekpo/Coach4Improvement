@@ -16,7 +16,8 @@ import {
 } from "lucide-react";
 import { motion } from "motion/react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { FeaturedResource } from "./FeaturedResource";
+import { LatestUpdates } from "./LatestUpdates";
 
 interface HomePageProps {
   onNavigate: (page: string) => void;
@@ -172,17 +173,6 @@ export function HomePage({ onNavigate, onOpenBooking }: HomePageProps) {
                   When challenges occur, we leverage our social work background to provide expert, independent support, including conducting <strong>safeguarding and whistleblowing investigations</strong> and drafting detailed, professional responses to regulators such as CQC, CIW, and Ofsted. Furthermore, our <strong>crisis turnaround package</strong> offers detailed root-cause analysis after poor ratings or critical incidents, working directly with Registered Managers and Providers to embed and sustain lasting positive change. We support you to focus on people who receive care and their outcomes; it is not just about compliance with regulations.
                 </p>
               </div>
-              <div className="flex flex-col gap-3">
-                <p className="text-white/90 text-sm font-semibold">
-                  Looking for the Care Plan Audit Tool?
-                </p>
-                <Link
-                  to="/resources"
-                  className="cta-pop"
-                >
-                  Explore the Care Plan Audit Tool
-                </Link>
-              </div>
               {/* Removed hero action buttons as requested */}
             </motion.div>
 
@@ -203,6 +193,8 @@ export function HomePage({ onNavigate, onOpenBooking }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      <FeaturedResource />
 
       {/* Partners/Trust Section */}
       <section className="py-12 bg-accent text-foreground">
@@ -264,6 +256,8 @@ export function HomePage({ onNavigate, onOpenBooking }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      <LatestUpdates />
 
       {/* Testimonials Section */}
       <section className="py-16 md:py-24 bg-gradient-to-br from-accent to-secondary/10">
