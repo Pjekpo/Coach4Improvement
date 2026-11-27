@@ -14,6 +14,7 @@ import { ContactPage } from "./components/ContactPage";
 import { PrivacyPolicyPage } from "./components/PrivacyPolicyPage";
 import { TermsOfServicePage } from "./components/TermsOfServicePage";
 import ResourcesPage from "./components/ResourcesPage";
+import { ArticlePage } from "./components/ArticlePage";
 import { BookingModal } from "./components/BookingModal";
 import { Toaster } from "./components/ui/sonner";
 import AuthCallback from "./pages/AuthCallback";
@@ -46,6 +47,7 @@ function RoutedApp() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage onOpenBooking={() => navigate('/booking')} />} />
           <Route path="/resources" element={<ResourcesPage />} />
+          <Route path="/resources/:slug" element={<ArticlePage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-of-service" element={<TermsOfServicePage />} />

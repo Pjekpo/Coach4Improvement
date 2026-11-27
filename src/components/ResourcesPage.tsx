@@ -47,6 +47,7 @@ import LogoImage from "@/assets/asset-1.png";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
 import { useAuth } from "@/auth/AuthProvider";
 import AuthModal from "@/components/AuthModal";
+import { ResourceArticleList } from "@/components/ResourceArticleList";
 
 type AuditScore = "yes" | "no" | "na";
 type AccessState = "checking" | "signed-out" | "allowed" | "denied" | "error";
@@ -1371,6 +1372,7 @@ export function ResourcesPage() {
         <link rel="canonical" href="https://coach4improvement.co.uk/resources" />
         <style>{`${POST_FALL_PRINT_STYLES}\n${POST_FALL_LAYOUT_STYLES}`}</style>
       </Helmet>
+      <ResourceArticleList />
       <div className="relative max-w-6xl mx-auto p-4 md:py-12">
         {accessState !== "allowed" && (
           <div

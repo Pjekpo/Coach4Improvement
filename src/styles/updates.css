@@ -1,0 +1,251 @@
+/* Articles, featured resource and Latest Updates.
+   Plain CSS because src/index.css is prebuilt Tailwind output: new utility classes are not generated. */
+
+.c4i-brand-four {
+  color: #dc2626;
+}
+
+.c4i-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Buttons: darker shade of the brand purple so white text meets contrast guidelines */
+.c4i-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 0.875rem 1.5rem;
+  border-radius: var(--radius);
+  background: #6a2fe0;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  transition: background-color 0.2s ease-out;
+}
+
+.c4i-button:hover {
+  background: #561fc4;
+}
+
+.c4i-button:focus-visible,
+.c4i-read-more:focus-visible {
+  outline: 3px solid #1e293a;
+  outline-offset: 3px;
+}
+
+.c4i-date {
+  display: block;
+  color: #555;
+  font-size: 0.875rem;
+}
+
+/* Home: featured resource */
+.c4i-featured {
+  padding: 2.5rem 0;
+}
+
+.c4i-featured-box {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  border: 3px solid transparent;
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(#f4f7ff, #f4f7ff) padding-box,
+    linear-gradient(135deg, #00c3ca 0%, #8c52ff 100%) border-box;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+  text-align: center;
+}
+
+.c4i-featured-heading {
+  margin-bottom: 1rem;
+  color: #1f2a3a;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.c4i-featured-text {
+  max-width: 44rem;
+  margin: 0 auto 1.5rem;
+  color: #1f2a3a;
+  line-height: 1.7;
+}
+
+/* Cards: home Latest Updates and Resources list */
+.c4i-latest {
+  padding: 4rem 0;
+  background: #f8fafc;
+}
+
+.c4i-latest-heading {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.c4i-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 24rem));
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.c4i-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.c4i-card-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.c4i-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.c4i-card-title {
+  color: #1f2a3a;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.c4i-excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  color: #444;
+  line-height: 1.6;
+}
+
+.c4i-read-more {
+  margin-top: auto;
+  color: #6a2fe0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Resources page list */
+.c4i-resource-list {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 1rem;
+}
+
+.c4i-resource-list-heading {
+  margin-bottom: 1.5rem;
+  color: #1f2a3a;
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Article */
+.c4i-article {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+  color: #1f2a3a;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.c4i-article header {
+  margin-bottom: 2rem;
+}
+
+.c4i-article h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.c4i-article h2 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.c4i-article p {
+  margin-bottom: 1.25rem;
+}
+
+.c4i-article ul {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+  list-style: disc;
+}
+
+.c4i-article li {
+  margin-bottom: 0.75rem;
+}
+
+.c4i-article strong {
+  font-weight: 700;
+}
+
+.c4i-callout,
+.c4i-closing-cta {
+  margin-top: 2.5rem;
+  padding: 1.75rem 1.5rem;
+  border-radius: var(--radius);
+}
+
+.c4i-callout {
+  border: 2px solid #00c3ca;
+  border-left-width: 8px;
+  background: #e9fbfc;
+}
+
+/* White background keeps the red "4" readable */
+.c4i-closing-cta {
+  border: 2px solid #8c52ff;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  text-align: center;
+}
+
+.c4i-article .c4i-callout h2,
+.c4i-article .c4i-closing-cta h2 {
+  margin-top: 0;
+}
+
+@media (min-width: 768px) {
+  .c4i-featured-box {
+    padding: 2.5rem 3rem;
+  }
+
+  .c4i-featured-heading {
+    font-size: 1.875rem;
+  }
+}
+
+/* Keep the article list out of printed audit and post-fall reports */
+@media print {
+  .c4i-resource-list {
+    display: none;
+  }
+}
