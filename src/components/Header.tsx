@@ -5,7 +5,6 @@ import { NavLink } from "react-router-dom";
 import { Menu, X, Phone, Mail } from "lucide-react";
 import { Button } from "./ui/button";
 import LogoImage from "../assets/asset-1.png"; // NOTE: ensure filename matches src/assets/asset-1.png
-import ProfileImage from "../assets/Profile.jpg";
 import { useAuth } from "@/auth/AuthProvider";
 import AuthModal from "@/components/AuthModal";
 
@@ -18,11 +17,6 @@ export function Header() {
   const userEmail = user?.email;
   const welcomeName = displayName || userEmail;
 
-  const avatar =
-    (user?.user_metadata as any)?.avatar_url ||
-    (user?.user_metadata as any)?.picture ||
-    (user?.user_metadata as any)?.avatar;
-  const displayAvatar = avatar || ProfileImage;
 
   const navLinks = [
     { name: "Home", to: "/" },

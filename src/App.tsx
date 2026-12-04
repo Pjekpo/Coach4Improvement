@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { AuthProvider } from "./auth/AuthProvider";
@@ -15,7 +14,6 @@ import { PrivacyPolicyPage } from "./components/PrivacyPolicyPage";
 import { TermsOfServicePage } from "./components/TermsOfServicePage";
 import ResourcesPage from "./components/ResourcesPage";
 import { ArticlePage } from "./components/ArticlePage";
-import { BookingModal } from "./components/BookingModal";
 import { Toaster } from "./components/ui/sonner";
 import AuthCallback from "./pages/AuthCallback";
 import SetPassword from "./pages/SetPassword";

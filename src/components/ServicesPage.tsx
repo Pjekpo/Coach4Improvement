@@ -5,7 +5,6 @@ import {
   ClipboardCheck,
   FileText,
   Pill,
-  Shield,
   Users,
   Lock,
   UserCheck,
@@ -14,7 +13,6 @@ import {
 } from "lucide-react";
 import { motion } from "motion/react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
 
 interface ServicesPageProps {
   onOpenBooking: () => void;
