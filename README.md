@@ -28,3 +28,15 @@ To style the brand name with a red "4", use `<BrandName />` from `src/components
 ## Checklist PDF
 
 Save the file as `public/resources/hospital_discharge_checklist.pdf`.
+
+## Testing
+
+Every push to `main` runs lint, unit tests and end-to-end tests before the site is built and deployed (see `.github/workflows/pages.yml`). Pull requests run the tests only.
+
+```bash
+npm run lint        # ESLint
+npm test            # Vitest unit and content checks
+npm run test:e2e    # Playwright: login and booking in a real browser, Supabase and Formspree mocked
+```
+
+Run `npx playwright install chromium` once before the first E2E run. The test plan is in [docs/TEST-PLAN.md](docs/TEST-PLAN.md) and the defects found are in [docs/DEFECTS.md](docs/DEFECTS.md). Tests named `DEF-xx` describe the correct behaviour for a known defect and are expected to fail until it is fixed.
