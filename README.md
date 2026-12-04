@@ -28,3 +28,18 @@ To style the brand name with a red "4", use `<BrandName />` from `src/components
 ## Checklist PDF
 
 Save the file as `public/resources/hospital_discharge_checklist.pdf`.
+
+## Booking API (booking-api branch)
+
+This branch can send sign-in and bookings to the .NET [Booking API](https://github.com/Pjekpo/booking-api) instead of Supabase. It only switches over when `VITE_BOOKING_API_URL` is set; without it the site behaves exactly like the live site.
+
+1. Run the API locally (see its README): `docker compose up -d`, then `dotnet run --project src/BookingApi.Api --launch-profile http`.
+2. Copy `.env.example` to `.env` and set `VITE_BOOKING_API_URL=http://localhost:5080`.
+3. `npm install` and `npm run dev`, then open http://localhost:5173/booking.
+
+What changes when it is on:
+
+- `src/lib/bookingApi.ts` is a typed client for the API (JWT kept in local storage).
+- `src/auth/AuthProvider.tsx` signs up, signs in and signs out through `/api/auth`, so the existing sign-in modal and header keep working.
+- `/booking` renders `src/pages/ApiBookingPage.tsx`: services come from `/api/services`, free times from `/api/availability` (a T-SQL stored procedure), and bookings go to `/api/bookings`. A slot someone else has just taken returns a clear "no longer available" message and the calendar refreshes.
+- The Formspree email is not sent in this mode, so testing never emails the coach.

@@ -5,6 +5,8 @@ import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { AuthProvider } from "./auth/AuthProvider";
 import BookingPage from "./pages/BookingPage";
+import ApiBookingPage from "./pages/ApiBookingPage";
+import { bookingApiEnabled } from "./lib/bookingApi";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { HomePage } from "./components/HomePage";
@@ -53,7 +55,8 @@ function RoutedApp() {
           <Route path="/terms-of-service" element={<TermsOfServicePage />} />
           <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path="/auth/set-password" element={<SetPassword />} />
-          <Route path="/booking" element={<BookingPage />} />
+          {/* VITE_BOOKING_API_URL switches booking to the .NET Booking API; otherwise Supabase is used. */}
+          <Route path="/booking" element={bookingApiEnabled ? <ApiBookingPage /> : <BookingPage />} />
         </Routes>
       </main>
       <Footer />
