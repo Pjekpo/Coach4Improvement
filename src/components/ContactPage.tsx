@@ -6,36 +6,13 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Textarea } from "./ui/textarea";
-import { Phone, Mail, MapPin, MessageCircle, Clock, Send } from "lucide-react";
+import { Phone, Mail, MessageCircle, Send } from "lucide-react";
 import { motion } from "motion/react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { toast } from "sonner@2.0.3";
 
 type FormStatus = "idle" | "sending" | "sent" | "error";
-
-const contactInfo = [
-  {
-    icon: Phone,
-    title: "Phone",
-    details: ["Mobile: +447359257530", "WhatsApp: +447352453489"],
-  },
-  {
-    icon: Mail,
-    title: "Email",
-    details: ["coach4improvement@gmail.com"],
-  },
-  {
-    icon: Clock,
-    title: "Business Hours",
-    details: ["Monday - Friday: 9:30 AM - 4:00 PM"],
-  },
-  {
-    icon: MapPin,
-    title: "Service Area",
-    details: ["Preston Technology Centre", "Marsh Lane, Preston", "PR1 8UQ"],
-  },
-];
 
 export function ContactPage() {
   const [formData, setFormData] = useState({
