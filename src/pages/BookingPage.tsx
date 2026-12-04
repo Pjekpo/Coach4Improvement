@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/dist/style.css';
-import { z } from 'zod';
 import BookingGate from '@/features/booking/BookingGate';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
 import { Button } from '@/components/ui/button';
@@ -11,20 +10,21 @@ import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/auth/AuthProvider';
 import { Analytics } from '@/lib/analytics';
 import { toast } from 'sonner@2.0.3';
+import {
+  availableSlotsFor,
+  bookingSchema as schema,
+  buildBookingPayload,
+  buildSlotMap,
+  dateKey,
+  formspreeDateLabel,
+  fullyBookedDates,
+  isFullyBooked,
+  normalizeSlot,
+  timeSlots,
+  type SlotMap,
+} from '@/lib/booking';
 
-const timeSlots = Array.from({ length: 9 }, (_, i) => `${String(9 + i).padStart(2, '0')}:00`);
 const formspreeBookingEndpoint = 'https://formspree.io/f/mojvkzad';
-
-const schema = z.object({
-  date: z.date(),
-  timeSlot: z.string().min(1, 'Choose a time slot'),
-  fullName: z.string().min(1, 'Full name is required'),
-  phone: z.string().min(1, 'Phone number is required'),
-  serviceNeed: z.string().min(1, 'Please tell us what you need'),
-  notes: z.string().optional(),
-});
-
-type SlotMap = Record<string, Set<string>>;
 
 export default function BookingPage() {
   const [date, setDate] = useState<Date | undefined>(undefined);
@@ -38,15 +38,6 @@ export default function BookingPage() {
   const [unavailableDates, setUnavailableDates] = useState<Set<string>>(new Set());
   const [bookedSlots, setBookedSlots] = useState<SlotMap>({});
   const supabaseReady = supabaseConfigured && !!supabase;
-
-  const dateKey = (d: Date) => d.toISOString().split('T')[0];
-
-  const isFullyBooked = (key: string, slots: Set<string>) => {
-    if (slots.has('ALL')) return true;
-    return timeSlots.every((slot) => slots.has(slot));
-  };
-
-  const normalizeSlot = (value?: string | null) => value?.trim() || 'ALL';
 
   const sendBookingToFormspree = async (payload: {
     fullName: string;
@@ -93,18 +84,9 @@ export default function BookingPage() {
         .select('date,time_slot')
         .not('date', 'is', null);
       if (!error && Array.isArray(data)) {
-        const map: SlotMap = {};
-        data.forEach((row: any) => {
-          const key = (row.date as string).split('T')[0];
-          const slot = normalizeSlot(row.time_slot as string | null | undefined);
-          if (!map[key]) map[key] = new Set();
-          map[key].add(slot);
-        });
+        const map = buildSlotMap(data);
         setBookedSlots(map);
-        const fully = Object.entries(map)
-          .filter(([k, slots]) => isFullyBooked(k, slots))
-          .map(([k]) => k);
-        setUnavailableDates(new Set(fully));
+        setUnavailableDates(fullyBookedDates(map));
       }
     })();
   }, [supabaseReady]);
@@ -114,14 +96,7 @@ export default function BookingPage() {
     setTimeSlot(undefined);
   }, [date]);
 
-  const availableSlots = useMemo(() => {
-    if (!date) return timeSlots;
-    const key = dateKey(date);
-    const booked = bookedSlots[key];
-    if (!booked) return timeSlots;
-    if (booked.has('ALL')) return [];
-    return timeSlots.filter((slot) => !booked.has(slot));
-  }, [date, bookedSlots]);
+  const availableSlots = useMemo(() => availableSlotsFor(date, bookedSlots), [date, bookedSlots]);
 
   const updateBookedState = (key: string, slot: string) => {
     setBookedSlots((prev) => {
@@ -131,7 +106,7 @@ export default function BookingPage() {
       next[key] = set;
       setUnavailableDates((prevDates) => {
         const nextDates = new Set(prevDates);
-        if (isFullyBooked(key, set)) {
+        if (isFullyBooked(set)) {
           nextDates.add(key);
         } else {
           nextDates.delete(key);
@@ -154,7 +129,7 @@ export default function BookingPage() {
       }
       setUnavailableDates((prevDates) => {
         const nextDates = new Set(prevDates);
-        if (set.size === 0 || !isFullyBooked(key, set)) {
+        if (set.size === 0 || !isFullyBooked(set)) {
           nextDates.delete(key);
         } else {
           nextDates.add(key);
@@ -226,21 +201,7 @@ export default function BookingPage() {
       return;
     }
     const { date: parsedDate, timeSlot: parsedSlot } = parsed.data;
-    const combinedNotes = [
-      `Service requested: ${parsed.data.serviceNeed}`,
-      parsed.data.notes ? `Additional info: ${parsed.data.notes}` : null,
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-    const bookingPayload = {
-      date: parsedDate.toISOString(),
-      time_slot: parsedSlot,
-      full_name: parsed.data.fullName,
-      phone: parsed.data.phone,
-      notes: combinedNotes || null,
-      user_id: user?.id ?? null,
-    };
+    const bookingPayload = buildBookingPayload(parsed.data, user?.id ?? null);
     if (!supabaseReady || !supabase) {
       toast.error('Booking system is unavailable. Please try again later.');
       return;
@@ -279,11 +240,7 @@ export default function BookingPage() {
         fullName: parsed.data.fullName,
         phone: parsed.data.phone,
         serviceNeed: parsed.data.serviceNeed,
-        dateLabel: parsedDate.toLocaleDateString('en-GB', {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-        }),
+        dateLabel: formspreeDateLabel(parsedDate),
         timeSlot: parsedSlot,
         notes: parsed.data.notes ?? undefined,
         email: user?.email ?? undefined,

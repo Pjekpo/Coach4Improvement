@@ -7,7 +7,6 @@ export const supabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
 if (!supabaseUrl || !supabaseAnonKey) {
   // Non-fatal warning so devs see misconfig early
-  // eslint-disable-next-line no-console
   console.warn('Supabase env missing. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
 }
 

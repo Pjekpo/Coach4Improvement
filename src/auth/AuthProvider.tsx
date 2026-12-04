@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { User, Session } from '@supabase/supabase-js';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
+import { resolveRedirect } from '@/lib/authRedirect';
 
 type AuthContextType = {
   user: User | null;
@@ -13,14 +14,6 @@ type AuthContextType = {
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-function resolveRedirect() {
-  if (import.meta.env.VITE_SUPABASE_REDIRECT_URL) return import.meta.env.VITE_SUPABASE_REDIRECT_URL;
-  if (typeof window === 'undefined') return undefined;
-  return window.location.hostname === 'localhost'
-    ? 'http://localhost:5173/auth/callback'
-    : 'https://coach4improvement.co.uk/auth/callback';
-}
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
