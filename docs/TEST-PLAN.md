@@ -69,7 +69,7 @@ Each run uploads JUnit XML and the Playwright HTML report as build artifacts.
 
 ## 7. Defect management
 
-Defects are logged in Jira (project key `QA`, issue type Bug) from [`jira-defects.csv`](jira-defects.csv); full write-ups are in [`DEFECTS.md`](DEFECTS.md).
+Defects are logged as Bugs in the Jira project [QA](https://praiseekpo2.atlassian.net/jira/software/projects/QA/boards/34) (Kanban board), one issue per defect (QA-1 to QA-17 match DEF-01 to DEF-17), labelled by product, area and severity. A defect moves to Done only when its automated check passes in CI. Full write-ups, with Jira links, are in [`DEFECTS.md`](DEFECTS.md); [`jira-defects.csv`](jira-defects.csv) holds the same data as a Jira import file.
 
 | Severity | Meaning |
 |---|---|
