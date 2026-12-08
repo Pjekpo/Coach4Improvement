@@ -16,7 +16,7 @@ import { Calendar } from "./ui/calendar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
-import { Calendar as CalendarIcon, CreditCard, FileText } from "lucide-react";
+import { CreditCard, FileText } from "lucide-react";
 import { toast } from "sonner@2.0.3";
 
 interface BookingModalProps {
@@ -105,7 +105,7 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
       }
 
       toast.success("Booking details prepared in your email client.");
-    } catch (e) {
+    } catch {
       toast.error("Could not prepare the email. Please try again.");
     }
 

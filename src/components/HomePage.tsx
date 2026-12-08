@@ -7,7 +7,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/
 import {
   ClipboardCheck,
   Shield,
-  Heart,
   Users,
   TrendingUp,
   Star,
@@ -81,13 +80,6 @@ export function HomePage({ onNavigate, onOpenBooking }: HomePageProps) {
 
   const prevTestimonial = () => {
     setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
-  const handleNavigate = (page: string) => {
-    onNavigate(page);
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
   };
 
 

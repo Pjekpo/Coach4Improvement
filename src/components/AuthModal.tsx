@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Mail, Lock, User } from 'lucide-react';
 import { useAuth } from '@/auth/AuthProvider';
 import { toast } from 'sonner@2.0.3';
+import { friendlyAuthError } from '@/lib/authErrors';
 
 type Props = {
   open: boolean;
@@ -49,13 +50,7 @@ export default function AuthModal({
         onClose();
       }
     } catch (e) {
-      const rawMsg = e instanceof Error ? e.message : 'Unable to process request';
-      const normalized = rawMsg.toLowerCase();
-      const msg =
-        normalized.includes('email not confirmed') || normalized.includes('email not verified')
-          ? 'Confirm your email'
-          : rawMsg;
-      toast.error(msg);
+      toast.error(friendlyAuthError(e));
     } finally {
       setSubmitting(false);
     }
