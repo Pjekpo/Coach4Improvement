@@ -207,7 +207,7 @@ Summary,Issue Type,Priority,Description,Labels,Labels,Labels
 
 *Suggested fix:* Return path.name (or a media ID) instead of str(path).
 
-*Automated check:* Newman: Known defects > DEF-16 (python postman/run_api_tests.py --defects).",vinted-listing-assistant,api,severity-low
+*Automated check:* Newman: Upload > Upload response gives file names, not server paths (DEF-16, fixed).",vinted-listing-assistant,api,severity-low
 [DEF-17] Unknown Host header gets a plain-text error instead of JSON,Bug,Low,"*Environment:* Any endpoint
 
 *Steps to reproduce*

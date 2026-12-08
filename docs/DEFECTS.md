@@ -2,32 +2,32 @@
 
 Defects found while building the Project C test layer (4 December 2026). Each one is reproduced by an automated test that asserts the correct behaviour and is marked as an expected failure, so CI stays green and the test flags itself the moment the defect is fixed. Import `jira-defects.csv` into Jira to track them.
 
-| ID | Product | Area | Severity | Priority | Summary |
-|---|---|---|---|---|---|
-| DEF-01 | Coach4Improvement | Booking | High | High | Bookings made during British Summer Time are saved against the previous day |
-| DEF-02 | Coach4Improvement | Booking | High | High | Double-clicking Book consultation sends two bookings |
-| DEF-03 | Coach4Improvement | Booking | Medium | High | Time slots that have already passed can still be booked for today |
-| DEF-04 | Coach4Improvement | Booking | Medium | Medium | Booking form accepts blank or meaningless contact details |
-| DEF-05 | Coach4Improvement | Sign up | Medium | Medium | A successful sign-up shows an error when email confirmation is on |
-| DEF-06 | Coach4Improvement | Accessibility | Low | Medium | Mobile menu button has no accessible name |
-| DEF-07 | Coach4Improvement | SEO | Low | Medium | Deployed sitemap.xml is missing the About and Resources pages |
-| DEF-08 | Coach4Improvement | SEO | Low | Medium | robots.txt is not deployed |
-| DEF-09 | Coach4Improvement | SEO | Low | Low | Winter preparedness article meta title and description are too long for search results |
-| DEF-10 | Coach4Improvement | Accessibility | Low | Low | Sign up / Log in switch is marked as a tab list but has no tabs |
-| DEF-11 | Coach4Improvement | Booking | Medium | High | Fully booked days are never greyed out in the calendar |
-| DEF-12 | Coach4Improvement | Repository | Low | Low | Build output is committed to the repository |
-| DEF-13 | Lead Generation Tool | API | Medium | High | Malformed JSON returns an HTML error page with a stack trace and server paths |
-| DEF-14 | Lead Generation Tool | API | Medium | High | Rate limit can be bypassed by changing the X-Forwarded-For header |
-| DEF-15 | Lead Generation Tool | API | Low | Low | leadCount accepts true and treats it as 1 |
-| DEF-16 | Vinted Listing Assistant | API | Low | Medium | Upload response reveals absolute file paths on the server |
-| DEF-17 | Vinted Listing Assistant | API | Low | Low | Unknown Host header gets a plain-text error instead of JSON |
+| ID | Product | Area | Severity | Priority | Status | Summary |
+|---|---|---|---|---|---|---|
+| DEF-01 | Coach4Improvement | Booking | High | High | Open | Bookings made during British Summer Time are saved against the previous day |
+| DEF-02 | Coach4Improvement | Booking | High | High | Open | Double-clicking Book consultation sends two bookings |
+| DEF-03 | Coach4Improvement | Booking | Medium | High | Open | Time slots that have already passed can still be booked for today |
+| DEF-04 | Coach4Improvement | Booking | Medium | Medium | Open | Booking form accepts blank or meaningless contact details |
+| DEF-05 | Coach4Improvement | Sign up | Medium | Medium | Open | A successful sign-up shows an error when email confirmation is on |
+| DEF-06 | Coach4Improvement | Accessibility | Low | Medium | Open | Mobile menu button has no accessible name |
+| DEF-07 | Coach4Improvement | SEO | Low | Medium | Open | Deployed sitemap.xml is missing the About and Resources pages |
+| DEF-08 | Coach4Improvement | SEO | Low | Medium | Open | robots.txt is not deployed |
+| DEF-09 | Coach4Improvement | SEO | Low | Low | Open | Winter preparedness article meta title and description are too long for search results |
+| DEF-10 | Coach4Improvement | Accessibility | Low | Low | Open | Sign up / Log in switch is marked as a tab list but has no tabs |
+| DEF-11 | Coach4Improvement | Booking | Medium | High | Open | Fully booked days are never greyed out in the calendar |
+| DEF-12 | Coach4Improvement | Repository | Low | Low | Open | Build output is committed to the repository |
+| DEF-13 | Lead Generation Tool | API | Medium | High | Open | Malformed JSON returns an HTML error page with a stack trace and server paths |
+| DEF-14 | Lead Generation Tool | API | Medium | High | Open | Rate limit can be bypassed by changing the X-Forwarded-For header |
+| DEF-15 | Lead Generation Tool | API | Low | Low | Open | leadCount accepts true and treats it as 1 |
+| DEF-16 | Vinted Listing Assistant | API | Low | Medium | Fixed | Upload response reveals absolute file paths on the server |
+| DEF-17 | Vinted Listing Assistant | API | Low | Low | Open | Unknown Host header gets a plain-text error instead of JSON |
 
 Severity is impact on the user or business. Priority is how soon to fix it.
 
 ## DEF-01: Bookings made during British Summer Time are saved against the previous day
 
 **Product:** Coach4Improvement (Booking)  
-**Severity:** High  **Priority:** High  
+**Severity:** High  **Priority:** High  **Status:** Open  
 **Environment:** Chrome, Europe/London time zone, any date from late March to late October
 
 **Steps to reproduce**
@@ -48,7 +48,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-02: Double-clicking Book consultation sends two bookings
 
 **Product:** Coach4Improvement (Booking)  
-**Severity:** High  **Priority:** High  
+**Severity:** High  **Priority:** High  **Status:** Open  
 **Environment:** Chrome, any network speed (easier to hit on slow mobile data)
 
 **Steps to reproduce**
@@ -67,7 +67,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-03: Time slots that have already passed can still be booked for today
 
 **Product:** Coach4Improvement (Booking)  
-**Severity:** Medium  **Priority:** High  
+**Severity:** Medium  **Priority:** High  **Status:** Open  
 **Environment:** Chrome, Europe/London
 
 **Steps to reproduce**
@@ -86,7 +86,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-04: Booking form accepts blank or meaningless contact details
 
 **Product:** Coach4Improvement (Booking)  
-**Severity:** Medium  **Priority:** Medium  
+**Severity:** Medium  **Priority:** Medium  **Status:** Open  
 **Environment:** Any browser
 
 **Steps to reproduce**
@@ -106,7 +106,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-05: A successful sign-up shows an error when email confirmation is on
 
 **Product:** Coach4Improvement (Sign up)  
-**Severity:** Medium  **Priority:** Medium  
+**Severity:** Medium  **Priority:** Medium  **Status:** Open  
 **Environment:** Supabase "Confirm email" on (the booking page requires a confirmed email)
 
 **Steps to reproduce**
@@ -126,7 +126,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-06: Mobile menu button has no accessible name
 
 **Product:** Coach4Improvement (Accessibility)  
-**Severity:** Low  **Priority:** Medium  
+**Severity:** Low  **Priority:** Medium  **Status:** Open  
 **Environment:** Viewport under 1024 px wide, any screen reader
 
 **Steps to reproduce**
@@ -145,7 +145,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-07: Deployed sitemap.xml is missing the About and Resources pages
 
 **Product:** Coach4Improvement (SEO)  
-**Severity:** Low  **Priority:** Medium  
+**Severity:** Low  **Priority:** Medium  **Status:** Open  
 **Environment:** https://coach4improvement.co.uk/sitemap.xml (built from public/sitemap.xml)
 
 **Steps to reproduce**
@@ -164,7 +164,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-08: robots.txt is not deployed
 
 **Product:** Coach4Improvement (SEO)  
-**Severity:** Low  **Priority:** Medium  
+**Severity:** Low  **Priority:** Medium  **Status:** Open  
 **Environment:** https://coach4improvement.co.uk/robots.txt
 
 **Steps to reproduce**
@@ -184,7 +184,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-09: Winter preparedness article meta title and description are too long for search results
 
 **Product:** Coach4Improvement (SEO)  
-**Severity:** Low  **Priority:** Low  
+**Severity:** Low  **Priority:** Low  **Status:** Open  
 **Environment:** /resources/winter-preparedness-nursing-homes-domiciliary-care
 
 **Steps to reproduce**
@@ -203,7 +203,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-10: Sign up / Log in switch is marked as a tab list but has no tabs
 
 **Product:** Coach4Improvement (Accessibility)  
-**Severity:** Low  **Priority:** Low  
+**Severity:** Low  **Priority:** Low  **Status:** Open  
 **Environment:** Any screen reader
 
 **Steps to reproduce**
@@ -222,7 +222,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-11: Fully booked days are never greyed out in the calendar
 
 **Product:** Coach4Improvement (Booking)  
-**Severity:** Medium  **Priority:** High  
+**Severity:** Medium  **Priority:** High  **Status:** Open  
 **Environment:** Any browser
 
 **Steps to reproduce**
@@ -241,7 +241,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-12: Build output is committed to the repository
 
 **Product:** Coach4Improvement (Repository)  
-**Severity:** Low  **Priority:** Low  
+**Severity:** Low  **Priority:** Low  **Status:** Open  
 **Environment:** GitHub repo Pjekpo/Coach4Improvement
 
 **Steps to reproduce**
@@ -259,7 +259,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-13: Malformed JSON returns an HTML error page with a stack trace and server paths
 
 **Product:** Lead Generation Tool (API)  
-**Severity:** Medium  **Priority:** High  
+**Severity:** Medium  **Priority:** High  **Status:** Open  
 **Environment:** POST /api/leads, NODE_ENV not set to production
 
 **Steps to reproduce**
@@ -277,7 +277,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-14: Rate limit can be bypassed by changing the X-Forwarded-For header
 
 **Product:** Lead Generation Tool (API)  
-**Severity:** Medium  **Priority:** High  
+**Severity:** Medium  **Priority:** High  **Status:** Open  
 **Environment:** POST /api/leads
 
 **Steps to reproduce**
@@ -296,7 +296,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-15: leadCount accepts true and treats it as 1
 
 **Product:** Lead Generation Tool (API)  
-**Severity:** Low  **Priority:** Low  
+**Severity:** Low  **Priority:** Low  **Status:** Open  
 **Environment:** POST /api/leads
 
 **Steps to reproduce**
@@ -314,7 +314,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-16: Upload response reveals absolute file paths on the server
 
 **Product:** Vinted Listing Assistant (API)  
-**Severity:** Low  **Priority:** Medium  
+**Severity:** Low  **Priority:** Medium  **Status:** Fixed  
 **Environment:** POST /upload
 
 **Steps to reproduce**
@@ -327,12 +327,14 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 
 **Suggested fix:** Return path.name (or a media ID) instead of str(path).
 
-**Automated check:** Newman: Known defects > DEF-16 (python postman/run_api_tests.py --defects).
+**Automated check:** Newman: Upload > Upload response gives file names, not server paths (DEF-16, fixed).
+
+**Resolution:** Fixed on main by the AWS deployment work (Vinted PR #2): /upload now returns stored file names. Confirmed on 8 December 2026 when main was merged into the test branch; the check moved from Known defects into the Upload regression folder.
 
 ## DEF-17: Unknown Host header gets a plain-text error instead of JSON
 
 **Product:** Vinted Listing Assistant (API)  
-**Severity:** Low  **Priority:** Low  
+**Severity:** Low  **Priority:** Low  **Status:** Open  
 **Environment:** Any endpoint
 
 **Steps to reproduce**

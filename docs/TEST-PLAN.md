@@ -1,6 +1,6 @@
 # Test plan: Project C test layer
 
-**Author:** Praise Ekpo · **Date:** 4 December 2026 · **Status:** Active
+**Author:** Praise Ekpo · **Date:** 4 December 2026 (updated 8 December 2026) · **Status:** Active
 
 ## 1. Purpose
 
@@ -63,7 +63,7 @@ No real customer data is used anywhere.
 |---|---|---|
 | Coach4Improvement | `.github/workflows/pages.yml` | `test` job (lint, Vitest, Playwright) must pass before `build` and `deploy` run. Pull requests run tests only. |
 | Lead Generation Tool | `.github/workflows/ci.yml` | Newman suite on every push and pull request. `render.yaml` uses `autoDeployTrigger: checksPass`, so Render only deploys after it passes. |
-| Vinted Listing Assistant | `.github/workflows/ci.yml` | pytest, then the Newman suite, on every push and pull request. |
+| Vinted Listing Assistant | `.github/workflows/ci.yml`, `.github/workflows/deploy.yml` | pytest, then the Newman suite, on every push and pull request. The AWS deploy job needs both to pass. |
 
 Each run uploads JUnit XML and the Playwright HTML report as build artifacts.
 
@@ -86,9 +86,9 @@ Defects are logged in Jira (project key `QA`, issue type Bug) from [`jira-defect
 | Coach4Improvement Vitest | 52 | 7 |
 | Coach4Improvement Playwright | 22 | 7 |
 | Lead Generation Tool Newman (CI) | 24 requests, 101 assertions | 3 requests in the defects folder |
-| Vinted Listing Assistant Newman (CI) | 26 requests, 86 assertions | 2 requests in the defects folder |
+| Vinted Listing Assistant Newman (CI) | 27 requests, 88 assertions | 1 request in the defects folder |
 
-17 defects were found: 2 High, 6 Medium, 9 Low. See [`DEFECTS.md`](DEFECTS.md).
+17 defects were found: 2 High, 6 Medium, 9 Low. 16 are open. DEF-16 was fixed on 4 December 2026 by the Vinted AWS work and confirmed on 8 December, when its check moved into the regression suite. See [`DEFECTS.md`](DEFECTS.md).
 
 ## 9. Risks
 
