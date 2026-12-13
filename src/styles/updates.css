@@ -233,6 +233,225 @@
   margin-top: 0;
 }
 
+/* Home: link from Latest Updates to the Updates page */
+.c4i-latest-more {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+/* Updates page */
+.c4i-updates-page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+  color: #1f2a3a;
+  overflow-wrap: break-word;
+}
+
+.c4i-updates-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.c4i-updates-header h1 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.c4i-updates-header p,
+.c4i-updates-empty {
+  color: #555;
+}
+
+.c4i-updates-empty {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.c4i-post-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.c4i-post {
+  padding: 1.75rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  /* Leave room for the sticky header when a card link jumps to a post */
+  scroll-margin-top: 8rem;
+}
+
+.c4i-post-draft {
+  border: 2px dashed #b45309;
+  background: #fffbeb;
+}
+
+.c4i-post h2 {
+  margin-bottom: 0.35rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.c4i-post-body {
+  margin-top: 1rem;
+  line-height: 1.75;
+}
+
+.c4i-post-body p {
+  margin-bottom: 1rem;
+  white-space: pre-line;
+}
+
+.c4i-post-body p:last-child {
+  margin-bottom: 0;
+}
+
+.c4i-post-body a {
+  color: #6a2fe0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.c4i-draft-badge {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #b45309;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* Updates page: editing tools, shown to approved accounts only */
+.c4i-editor-panel {
+  margin-bottom: 2.5rem;
+  padding: 1.75rem 1.5rem;
+  border: 2px solid #8c52ff;
+  border-radius: var(--radius);
+  background: #f7f3ff;
+}
+
+.c4i-editor-panel h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.c4i-form-hint {
+  color: #555;
+  font-size: 0.875rem;
+}
+
+.c4i-post-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.c4i-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.c4i-field label {
+  font-weight: 600;
+}
+
+.c4i-field input,
+.c4i-field textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #1f2a3a;
+  font: inherit;
+  line-height: 1.5;
+}
+
+.c4i-field textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.c4i-field input:focus-visible,
+.c4i-field textarea:focus-visible,
+.c4i-check input:focus-visible,
+.c4i-button-plain:focus-visible,
+.c4i-button-danger:focus-visible {
+  outline: 3px solid #1e293a;
+  outline-offset: 2px;
+}
+
+.c4i-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.c4i-check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: #6a2fe0;
+}
+
+.c4i-form-actions,
+.c4i-post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.c4i-post-actions {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.c4i-button:disabled,
+.c4i-button-plain:disabled,
+.c4i-button-danger:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.c4i-button-plain,
+.c4i-button-danger {
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.c4i-button-plain {
+  border: 1px solid #94a3b8;
+  background: #fff;
+  color: #1f2a3a;
+}
+
+.c4i-button-plain:hover {
+  background: #f1f5f9;
+}
+
+.c4i-button-danger {
+  border: 1px solid #b91c1c;
+  background: #b91c1c;
+  color: #fff;
+}
+
+.c4i-button-danger:hover {
+  background: #991b1b;
+}
+
 @media (min-width: 768px) {
   .c4i-featured-box {
     padding: 2.5rem 3rem;

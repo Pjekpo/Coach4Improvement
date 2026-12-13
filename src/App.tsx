@@ -17,6 +17,8 @@ import { ArticlePage } from "./components/ArticlePage";
 import { Toaster } from "./components/ui/sonner";
 import AuthCallback from "./pages/AuthCallback";
 import SetPassword from "./pages/SetPassword";
+import UpdatesPage from "./pages/UpdatesPage";
+import { UpdatesProvider } from "./features/updates/UpdatesProvider";
 
 function RoutedApp() {
   const navigate = useNavigate();
@@ -46,6 +48,7 @@ function RoutedApp() {
           <Route path="/services" element={<ServicesPage onOpenBooking={() => navigate('/booking')} />} />
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/resources/:slug" element={<ArticlePage />} />
+          <Route path="/updates" element={<UpdatesPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-of-service" element={<TermsOfServicePage />} />
@@ -64,9 +67,11 @@ export default function App() {
   return (
     <HelmetProvider>
       <AuthProvider>
-        <BrowserRouter>
-          <RoutedApp />
-        </BrowserRouter>
+        <UpdatesProvider>
+          <BrowserRouter>
+            <RoutedApp />
+          </BrowserRouter>
+        </UpdatesProvider>
       </AuthProvider>
     </HelmetProvider>
   );

@@ -7,6 +7,8 @@ import { Button } from "./ui/button";
 import LogoImage from "../assets/asset-1.png"; // NOTE: ensure filename matches src/assets/asset-1.png
 import { useAuth } from "@/auth/AuthProvider";
 import AuthModal from "@/components/AuthModal";
+import { useUpdates } from "@/features/updates/UpdatesProvider";
+import { UPDATES_PATH } from "@/lib/siteUpdates";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -16,13 +18,16 @@ export function Header() {
   const displayName = (user?.user_metadata as { display_name?: string } | undefined)?.display_name?.trim();
   const userEmail = user?.email;
   const welcomeName = displayName || userEmail;
-
+  const { posts, isEditor } = useUpdates();
+  // The Updates link stays hidden from visitors until there is something to read.
+  const showUpdates = isEditor || posts.some((post) => post.published);
 
   const navLinks = [
     { name: "Home", to: "/" },
     { name: "About Us", to: "/about" },
     { name: "Services", to: "/services" },
     { name: "Resources", to: "/resources" },
+    ...(showUpdates ? [{ name: "Updates", to: UPDATES_PATH }] : []),
     { name: "Contact", to: "/contact" },
   ];
 

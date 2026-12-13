@@ -20,6 +20,31 @@ export type FakeUser = {
 
 export type BookingRow = { id?: number; date: string; time_slot: string | null; [key: string]: unknown };
 
+/** A row of the updates table (the Updates space). */
+export type UpdateRow = {
+  id: string;
+  title: string;
+  body: string;
+  published: boolean;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export function makeUpdate(id: string, over: Partial<UpdateRow> = {}): UpdateRow {
+  const published = over.published ?? true;
+  return {
+    id,
+    title: `Update ${id}`,
+    body: `Text of update ${id}.`,
+    published,
+    published_at: published ? '2026-12-01T10:00:00.000Z' : null,
+    created_at: '2026-12-01T09:00:00.000Z',
+    updated_at: '2026-12-01T10:00:00.000Z',
+    ...over,
+  };
+}
+
 export function makeUser(email: string, { confirmed = true, name = 'Jane Doe' } = {}): FakeUser {
   return {
     id: `user-${email.split('@')[0]}`,
@@ -77,19 +102,34 @@ type MockOptions = {
   formspreeStatus?: number;
   /** Used for the expires_at of sessions handed out at login. */
   nowMs?: number;
+  /** Rows already in the updates table. */
+  updates?: UpdateRow[];
+  /** Ids of the users on the update_editors list. Everyone else is read-only, as in the real database. */
+  updateEditors?: string[];
 };
 
 const cors = {
   'access-control-allow-origin': '*',
   'access-control-allow-headers': '*',
+  'access-control-allow-methods': '*',
   'access-control-expose-headers': 'content-range',
 };
+
+/** The user id inside the bearer token, or null for the anonymous key. */
+function userIdFrom(request: Request): string | null {
+  const token = (request.headers()['authorization'] ?? '').replace(/^Bearer\s+/i, '');
+  try {
+    return JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString()).sub ?? null;
+  } catch {
+    return null;
+  }
+}
 
 const json = (route: Route, status: number, body: unknown) =>
   route.fulfill({ status, contentType: 'application/json', headers: cors, body: JSON.stringify(body) });
 
 /**
- * In-memory stand-in for Supabase (auth + bookings table) and Formspree.
+ * In-memory stand-in for Supabase (auth, bookings and the Updates space) and Formspree.
  * Every call is recorded so tests can assert on what the site actually sent.
  */
 export class BackendMock {
@@ -98,10 +138,14 @@ export class BackendMock {
   readonly insertRequests: Record<string, unknown>[] = [];
   readonly signupRequests: Record<string, unknown>[] = [];
   readonly formspreeRequests: string[] = [];
+  readonly updates: UpdateRow[];
+  /** Every write the site attempted on the updates table, allowed or not. */
+  readonly updateWrites: { method: string; userId: string | null; allowed: boolean; body: unknown }[] = [];
   private nextId = 1;
 
   constructor(private readonly options: MockOptions = {}) {
     this.bookings = [...(options.bookings ?? [])];
+    this.updates = [...(options.updates ?? [])];
   }
 
   addUser(user: FakeUser, password: string) {
@@ -115,6 +159,12 @@ export class BackendMock {
 
     await page.route(`${SUPABASE_URL}/auth/v1/**`, (route, request) => this.handleAuth(route, request));
     await page.route(`${SUPABASE_URL}/rest/v1/bookings**`, (route, request) => this.handleBookings(route, request));
+    await page.route(`${SUPABASE_URL}/rest/v1/updates**`, (route, request) => this.handleUpdates(route, request));
+    await page.route(`${SUPABASE_URL}/rest/v1/update_editors**`, (route, request) => {
+      // Row level security: a signed-in user can read their own entry and nothing else.
+      const userId = userIdFrom(request);
+      return json(route, 200, userId && this.isEditor(userId) ? [{ user_id: userId }] : []);
+    });
     await page.route(FORMSPREE_BOOKING_URL, (route, request) => {
       this.formspreeRequests.push(request.postData() ?? '');
       const status = this.options.formspreeStatus ?? 200;
@@ -125,6 +175,80 @@ export class BackendMock {
 
   private session(user: FakeUser) {
     return makeSession(user, this.options.nowMs ?? Date.now());
+  }
+
+  private isEditor(userId: string | null) {
+    return Boolean(userId && this.options.updateEditors?.includes(userId));
+  }
+
+  /** Behaves like the updates table with its row level security policies. */
+  private async handleUpdates(route: Route, request: Request) {
+    const method = request.method();
+    const userId = userIdFrom(request);
+    const editor = this.isEditor(userId);
+    const id = new URL(request.url()).searchParams.get('id')?.replace(/^eq\./, '');
+    const now = new Date(this.options.nowMs ?? Date.now()).toISOString();
+
+    if (method === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+
+    if (method === 'GET') {
+      // Visitors and ordinary accounts get published rows; editors also get drafts.
+      return json(route, 200, this.updates.filter((row) => row.published || editor));
+    }
+
+    const body = method === 'DELETE' ? null : request.postDataJSON();
+    this.updateWrites.push({ method, userId, allowed: editor, body });
+
+    if (method === 'POST') {
+      if (!editor) {
+        return json(route, 403, {
+          code: '42501',
+          message: 'new row violates row-level security policy for table "updates"',
+        });
+      }
+      const created = (body as Partial<UpdateRow>[]).map((input) => {
+        const published = input.published ?? true;
+        const row: UpdateRow = {
+          id: `new-${this.nextId++}`,
+          title: String(input.title),
+          body: String(input.body),
+          published,
+          published_at: published ? now : null,
+          created_at: now,
+          updated_at: now,
+        };
+        this.updates.push(row);
+        return row;
+      });
+      return json(route, 201, created);
+    }
+
+    const index = this.updates.findIndex((row) => row.id === id);
+    // Rows the account may not touch are skipped without an error, exactly as Postgres does.
+    if (!editor || index === -1) return json(route, 200, []);
+
+    if (method === 'PATCH') {
+      const before = this.updates[index];
+      const input = body as Partial<UpdateRow>;
+      const published = input.published ?? before.published;
+      const after: UpdateRow = {
+        ...before,
+        title: input.title ?? before.title,
+        body: input.body ?? before.body,
+        published,
+        published_at: !published ? null : before.published ? before.published_at : now,
+        updated_at: now,
+      };
+      this.updates[index] = after;
+      return json(route, 200, [after]);
+    }
+
+    if (method === 'DELETE') {
+      const [removed] = this.updates.splice(index, 1);
+      return json(route, 200, [{ id: removed.id }]);
+    }
+
+    return json(route, 405, { message: 'Method not allowed in mock' });
   }
 
   private async handleAuth(route: Route, request: Request) {
