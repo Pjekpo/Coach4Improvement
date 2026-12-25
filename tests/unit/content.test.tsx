@@ -12,7 +12,7 @@ const publicDir = resolve(root, 'public');
 const SITE = 'https://coach4improvement.co.uk';
 
 // Routes a visitor can land on, from src/App.tsx (auth pages are excluded on purpose).
-const PUBLIC_PAGES = ['/', '/about', '/services', '/resources', '/contact', '/privacy-policy', '/terms-of-service'];
+const PUBLIC_PAGES = ['/', '/about', '/services', '/resources', '/updates', '/contact', '/privacy-policy', '/terms-of-service'];
 
 const sitemapUrls = () =>
   [...readFileSync(resolve(publicDir, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -91,8 +91,8 @@ describe('sitemap.xml (deployed copy in public/)', () => {
     }
   });
 
-  // DEF-07: /about and /resources are missing from the copy that ships.
-  it.fails('DEF-07: lists every public page', () => {
+  // The build turns every page listed here into a real HTML file (scripts/prerender.mjs).
+  it('DEF-07: lists every public page', () => {
     const urls = sitemapUrls();
     for (const page of PUBLIC_PAGES) {
       expect(urls).toContain(page === '/' ? `${SITE}/` : `${SITE}${page}`);
@@ -101,8 +101,7 @@ describe('sitemap.xml (deployed copy in public/)', () => {
 });
 
 describe('robots.txt', () => {
-  // DEF-08: robots.txt sits in the repo root, so Vite never copies it into the build.
-  it.fails('DEF-08: ships with the site', () => {
+  it('DEF-08: ships with the site', () => {
     expect(existsSync(resolve(publicDir, 'robots.txt'))).toBe(true);
   });
 });

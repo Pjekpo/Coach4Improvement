@@ -1438,7 +1438,9 @@ export function ResourcesPage() {
             <AuthModal open={authModalOpen} onClose={() => setAuthModalOpen(false)} defaultTab="login" />
           </div>
         )}
+        {/* data-nosnippet keeps the members-only tool out of search result previews. */}
         <div
+          data-nosnippet
           style={{
             filter: accessState === "allowed" ? "none" : "blur(6px)",
             pointerEvents: accessState === "allowed" ? "auto" : "none",

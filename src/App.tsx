@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { AuthProvider } from "./auth/AuthProvider";
@@ -19,7 +20,8 @@ import SetPassword from "./pages/SetPassword";
 import UpdatesPage from "./pages/UpdatesPage";
 import { UpdatesProvider } from "./features/updates/UpdatesProvider";
 
-function RoutedApp() {
+/** Header, page and footer. Shared with src/entry-server.tsx. */
+export function RoutedApp() {
   const navigate = useNavigate();
 
   const handleNavigate = (page: string) => {
@@ -63,16 +65,22 @@ function RoutedApp() {
   );
 }
 
+export function AppProviders({ children }: { children: ReactNode }) {
+  return (
+    <AuthProvider>
+      <UpdatesProvider>{children}</UpdatesProvider>
+    </AuthProvider>
+  );
+}
+
 export default function App() {
   return (
     <HelmetProvider>
-      <AuthProvider>
-        <UpdatesProvider>
-          <BrowserRouter>
-            <RoutedApp />
-          </BrowserRouter>
-        </UpdatesProvider>
-      </AuthProvider>
+      <AppProviders>
+        <BrowserRouter>
+          <RoutedApp />
+        </BrowserRouter>
+      </AppProviders>
     </HelmetProvider>
   );
 }

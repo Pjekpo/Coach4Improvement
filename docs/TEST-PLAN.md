@@ -83,12 +83,12 @@ Defects are logged as Bugs in the Jira project [QA](https://praiseekpo2.atlassia
 
 | Suite | Tests | Of which known defects |
 |---|---|---|
-| Coach4Improvement Vitest | 38 | 3 |
-| Coach4Improvement Playwright | 28 | 3 |
+| Coach4Improvement Vitest | 38 | 1 |
+| Coach4Improvement Playwright | 38 | 3 |
 | Lead Generation Tool Newman (CI) | 24 requests, 101 assertions | 3 requests in the defects folder |
 | Vinted Listing Assistant Newman (CI) | 27 requests, 88 assertions | 1 request in the defects folder |
 
-17 defects were found: 2 High, 6 Medium, 9 Low. 11 are open. DEF-01 to DEF-04 and DEF-11 were closed on 25 December 2026, when the unused booking page was removed. DEF-16 was fixed on 4 December 2026 by the Vinted AWS work and confirmed on 8 December, when its check moved into the regression suite. See [`DEFECTS.md`](DEFECTS.md).
+17 defects were found: 2 High, 6 Medium, 9 Low. 9 are open. DEF-07 and DEF-08 were fixed on 25 December 2026. DEF-01 to DEF-04 and DEF-11 were closed on 25 December 2026, when the unused booking page was removed. DEF-16 was fixed on 4 December 2026 by the Vinted AWS work and confirmed on 8 December, when its check moved into the regression suite. See [`DEFECTS.md`](DEFECTS.md).
 
 ## 9. Risks
 

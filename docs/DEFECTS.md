@@ -10,8 +10,8 @@ Defects found while building the Project C test layer (4 December 2026). Each on
 | DEF-04 | [QA-4](https://praiseekpo2.atlassian.net/browse/QA-4) | Coach4Improvement | Booking | Medium | Medium | Closed | Booking form accepts blank or meaningless contact details |
 | DEF-05 | [QA-5](https://praiseekpo2.atlassian.net/browse/QA-5) | Coach4Improvement | Sign up | Medium | Medium | Open | A successful sign-up shows an error when email confirmation is on |
 | DEF-06 | [QA-6](https://praiseekpo2.atlassian.net/browse/QA-6) | Coach4Improvement | Accessibility | Low | Medium | Open | Mobile menu button has no accessible name |
-| DEF-07 | [QA-7](https://praiseekpo2.atlassian.net/browse/QA-7) | Coach4Improvement | SEO | Low | Medium | Open | Deployed sitemap.xml is missing the About and Resources pages |
-| DEF-08 | [QA-8](https://praiseekpo2.atlassian.net/browse/QA-8) | Coach4Improvement | SEO | Low | Medium | Open | robots.txt is not deployed |
+| DEF-07 | [QA-7](https://praiseekpo2.atlassian.net/browse/QA-7) | Coach4Improvement | SEO | Low | Medium | Fixed | Deployed sitemap.xml is missing the About and Resources pages |
+| DEF-08 | [QA-8](https://praiseekpo2.atlassian.net/browse/QA-8) | Coach4Improvement | SEO | Low | Medium | Fixed | robots.txt is not deployed |
 | DEF-09 | [QA-9](https://praiseekpo2.atlassian.net/browse/QA-9) | Coach4Improvement | SEO | Low | Low | Open | Winter preparedness article meta title and description are too long for search results |
 | DEF-10 | [QA-10](https://praiseekpo2.atlassian.net/browse/QA-10) | Coach4Improvement | Accessibility | Low | Low | Open | Sign up / Log in switch is marked as a tab list but has no tabs |
 | DEF-11 | [QA-11](https://praiseekpo2.atlassian.net/browse/QA-11) | Coach4Improvement | Booking | Medium | High | Closed | Fully booked days are never greyed out in the calendar |
@@ -145,7 +145,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-07: Deployed sitemap.xml is missing the About and Resources pages
 
 **Product:** Coach4Improvement (SEO)  
-**Severity:** Low  **Priority:** Medium  **Status:** Open  **Jira:** [QA-7](https://praiseekpo2.atlassian.net/browse/QA-7)  
+**Severity:** Low  **Priority:** Medium  **Status:** Fixed (25 December 2026)  **Jira:** [QA-7](https://praiseekpo2.atlassian.net/browse/QA-7)  
 **Environment:** https://coach4improvement.co.uk/sitemap.xml (built from public/sitemap.xml)
 
 **Steps to reproduce**
@@ -164,7 +164,7 @@ Severity is impact on the user or business. Priority is how soon to fix it.
 ## DEF-08: robots.txt is not deployed
 
 **Product:** Coach4Improvement (SEO)  
-**Severity:** Low  **Priority:** Medium  **Status:** Open  **Jira:** [QA-8](https://praiseekpo2.atlassian.net/browse/QA-8)  
+**Severity:** Low  **Priority:** Medium  **Status:** Fixed (25 December 2026)  **Jira:** [QA-8](https://praiseekpo2.atlassian.net/browse/QA-8)  
 **Environment:** https://coach4improvement.co.uk/robots.txt
 
 **Steps to reproduce**

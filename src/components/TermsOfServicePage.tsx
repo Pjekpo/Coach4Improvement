@@ -19,7 +19,7 @@ export function TermsOfServicePage() {
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-white mb-4">Terms of Service</h1>
           <p className="text-xl text-white/95 max-w-3xl mx-auto">
-            The terms that apply when you use our website or book Coach4Improvement services.
+            The terms that apply when you use our website or Coach4Improvement services.
           </p>
         </div>
       </section>
@@ -31,9 +31,10 @@ export function TermsOfServicePage() {
               <h2>Agreement to these terms</h2>
               <p className="text-muted-foreground">
                 These terms apply to your use of coach4improvement.co.uk and to any consultancy,
-                audit, training, or coaching services we provide. By using the site or booking a
+                audit, training, or coaching services we provide. By using the site or arranging a
                 consultation, you agree to these terms.
               </p>
+              <p className="text-muted-foreground">Last updated: 25 December 2026</p>
             </div>
 
             <div className="space-y-3">
@@ -55,12 +56,13 @@ export function TermsOfServicePage() {
             </div>
 
             <div className="space-y-3">
-              <h3>Bookings and accounts</h3>
+              <h3>Consultations and accounts</h3>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
-                <li>You may need an account to book a consultation or access resources.</li>
+                <li>You can request a consultation through our contact form, by phone, email, or WhatsApp. You do not need an account.</li>
+                <li>You may need an account, and our approval, to access some resources.</li>
                 <li>You are responsible for keeping your login details secure and up to date.</li>
-                <li>We may require email verification before confirming bookings.</li>
-                <li>We may decline or reschedule bookings if necessary and will notify you promptly.</li>
+                <li>We may require email verification before you can use your account.</li>
+                <li>We may decline or reschedule consultations if necessary and will notify you promptly.</li>
               </ul>
             </div>
 
@@ -75,7 +77,7 @@ export function TermsOfServicePage() {
             <div className="space-y-3">
               <h3>Cancellations and changes</h3>
               <p className="text-muted-foreground">
-                If you need to change or cancel a booking, please contact us as soon as possible.
+                If you need to change or cancel a consultation, please contact us as soon as possible.
                 Subscription packages can be cancelled with 30 days' notice. Any additional cancellation
                 terms will be set out in your proposal or engagement letter.
               </p>

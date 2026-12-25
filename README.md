@@ -19,11 +19,17 @@ The home page "Latest Updates" section shows the 3 newest items in `src/data/upd
 },
 ```
 
-4. Add the new URL to `public/sitemap.xml`.
+4. Add the new URL to `public/sitemap.xml`. The build creates a page for every URL in that file.
 
 A teaser without a registered post sends "Read more" back to the Resources page.
 
 To style the brand name with a red "4", use `<BrandName />` from `src/components/BrandName.tsx` in article text. Titles and excerpts are styled automatically.
+
+## How pages are built for Google
+
+`npm run build` runs `vite build`, then `scripts/prerender.mjs`. The script writes a real HTML file for every URL in `public/sitemap.xml`, with that page's own title, description and text. Without it, GitHub Pages answers 404 for every page except the home page and Google cannot index them.
+
+When you add a public page, add its route in `src/App.tsx` and its URL in `public/sitemap.xml`. The page needs an `<h1>` and a canonical link, or the build stops with a message.
 
 ## Updates space
 

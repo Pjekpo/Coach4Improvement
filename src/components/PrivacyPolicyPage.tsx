@@ -10,7 +10,7 @@ export function PrivacyPolicyPage() {
         <title>Privacy Policy | Coach4Improvement</title>
         <meta
           name="description"
-          content="Learn how Coach4Improvement collects, uses, and protects personal information when you visit our site or book CQC consultancy services."
+          content="Learn how Coach4Improvement collects, uses, and protects personal information when you visit our site or enquire about CQC consultancy services."
         />
         <link rel="canonical" href="https://coach4improvement.co.uk/privacy-policy" />
       </Helmet>
@@ -32,16 +32,16 @@ export function PrivacyPolicyPage() {
               <p className="text-muted-foreground">
                 Coach4Improvement (C4i) Care Consultancy provides regulatory improvement and coaching
                 services for health and social care providers across the UK. This policy applies to our
-                website, enquiries, bookings, and related communications.
+                website, enquiries, consultations, and related communications.
               </p>
+              <p className="text-muted-foreground">Last updated: 25 December 2026</p>
             </div>
 
             <div className="space-y-3">
               <h3>Information we collect</h3>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
                 <li>Contact and enquiry details, such as your name, email, phone number, organisation, and message.</li>
-                <li>Booking details, including preferred date, time, service need, and any notes you provide.</li>
-                <li>Account details used to access bookings and resources, such as email address and display name.</li>
+                <li>Account details used to access resources, such as email address and display name.</li>
                 <li>Communications with us by email, phone, or WhatsApp.</li>
                 <li>Basic technical data like IP address, device type, browser, and pages visited for security and performance.</li>
               </ul>
@@ -55,7 +55,7 @@ export function PrivacyPolicyPage() {
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
                 <li>Respond to enquiries and provide customer support.</li>
                 <li>Schedule and manage consultations, audits, and coaching services.</li>
-                <li>Create and maintain your account for booking access.</li>
+                <li>Create and maintain your account so you can sign in and access resources.</li>
                 <li>Send service updates, confirmations, and administrative messages.</li>
                 <li>Protect the website, prevent misuse, and improve our services.</li>
               </ul>
@@ -78,7 +78,7 @@ export function PrivacyPolicyPage() {
               </p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
                 <li>Service providers that help us operate the site, such as Formspree for form submissions.</li>
-                <li>Supabase for authentication and booking data storage.</li>
+                <li>Supabase for sign-in and account data storage.</li>
                 <li>Email, phone, and messaging services to communicate with you.</li>
                 <li>Regulators or authorities if required by law.</li>
               </ul>
@@ -88,7 +88,7 @@ export function PrivacyPolicyPage() {
             <div className="space-y-3">
               <h3>Cookies and similar technologies</h3>
               <p className="text-muted-foreground">
-                We use essential storage and similar technologies to keep you signed in and enable booking features.
+                We use essential storage and similar technologies to keep you signed in.
                 We do not use advertising cookies.
               </p>
             </div>

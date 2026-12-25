@@ -31,7 +31,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npx vite build --outDir .e2e-build --emptyOutDir && npx vite preview --outDir .e2e-build --port ${PORT} --strictPort`,
+    command: `npx vite build --outDir .e2e-build --emptyOutDir && node scripts/prerender.mjs .e2e-build && npx vite preview --outDir .e2e-build --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
