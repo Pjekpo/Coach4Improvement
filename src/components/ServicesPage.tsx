@@ -15,7 +15,7 @@ import { motion } from "motion/react";
 import { Helmet } from "react-helmet-async";
 
 interface ServicesPageProps {
-  onOpenBooking: () => void;
+  onNavigate: (page: string) => void;
 }
 
 const services = [
@@ -112,7 +112,7 @@ const services = [
   },
 ];
 
-export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
+export function ServicesPage({ onNavigate }: ServicesPageProps) {
   return (
     <div className="min-h-screen">
       <Helmet>
@@ -220,7 +220,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                   </CardHeader>
                   <CardContent className="flex-1 flex flex-col">
                     <div className="flex-1" />
-                    <Button onClick={onOpenBooking} className="w-full">
+                    <Button onClick={() => onNavigate("contact")} className="w-full">
                       Book Now
                     </Button>
                   </CardContent>
@@ -275,7 +275,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
           </p>
           <Button
             size="lg"
-            onClick={onOpenBooking}
+            onClick={() => onNavigate("contact")}
             className="bg-white text-primary hover:bg-white/90"
           >
             Book Free Consultation

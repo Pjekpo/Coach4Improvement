@@ -5,7 +5,6 @@ import type { Page, Request, Route } from '@playwright/test';
 export const SUPABASE_URL = 'http://127.0.0.1:54321';
 /** supabase-js stores the session under sb-<first part of hostname>-auth-token. */
 export const SESSION_STORAGE_KEY = 'sb-127-auth-token';
-export const FORMSPREE_BOOKING_URL = 'https://formspree.io/f/mojvkzad';
 
 export type FakeUser = {
   id: string;
@@ -17,8 +16,6 @@ export type FakeUser = {
   app_metadata: { provider: 'email'; providers: string[] };
   created_at: string;
 };
-
-export type BookingRow = { id?: number; date: string; time_slot: string | null; [key: string]: unknown };
 
 /** A row of the updates table (the Updates space). */
 export type UpdateRow = {
@@ -93,13 +90,6 @@ export async function seedSession(page: Page, user: FakeUser, nowMs = Date.now()
 type MockOptions = {
   /** Mirrors the Supabase "Confirm email" setting. */
   requireEmailConfirmation?: boolean;
-  /** Rows already in the bookings table. */
-  bookings?: BookingRow[];
-  /** Pretend another client grabs the slot between page load and submit. */
-  slotTakenOnSubmit?: boolean;
-  /** Slow down the "is this slot free?" check to expose double submits. */
-  availabilityCheckDelayMs?: number;
-  formspreeStatus?: number;
   /** Used for the expires_at of sessions handed out at login. */
   nowMs?: number;
   /** Rows already in the updates table. */
@@ -129,22 +119,18 @@ const json = (route: Route, status: number, body: unknown) =>
   route.fulfill({ status, contentType: 'application/json', headers: cors, body: JSON.stringify(body) });
 
 /**
- * In-memory stand-in for Supabase (auth, bookings and the Updates space) and Formspree.
+ * In-memory stand-in for Supabase (auth and the Updates space).
  * Every call is recorded so tests can assert on what the site actually sent.
  */
 export class BackendMock {
   readonly users = new Map<string, { password: string; user: FakeUser }>();
-  readonly bookings: BookingRow[];
-  readonly insertRequests: Record<string, unknown>[] = [];
   readonly signupRequests: Record<string, unknown>[] = [];
-  readonly formspreeRequests: string[] = [];
   readonly updates: UpdateRow[];
   /** Every write the site attempted on the updates table, allowed or not. */
   readonly updateWrites: { method: string; userId: string | null; allowed: boolean; body: unknown }[] = [];
   private nextId = 1;
 
   constructor(private readonly options: MockOptions = {}) {
-    this.bookings = [...(options.bookings ?? [])];
     this.updates = [...(options.updates ?? [])];
   }
 
@@ -158,17 +144,11 @@ export class BackendMock {
     await page.routeWebSocket(/\/realtime\/v1\/websocket/, () => {});
 
     await page.route(`${SUPABASE_URL}/auth/v1/**`, (route, request) => this.handleAuth(route, request));
-    await page.route(`${SUPABASE_URL}/rest/v1/bookings**`, (route, request) => this.handleBookings(route, request));
     await page.route(`${SUPABASE_URL}/rest/v1/updates**`, (route, request) => this.handleUpdates(route, request));
     await page.route(`${SUPABASE_URL}/rest/v1/update_editors**`, (route, request) => {
       // Row level security: a signed-in user can read their own entry and nothing else.
       const userId = userIdFrom(request);
       return json(route, 200, userId && this.isEditor(userId) ? [{ user_id: userId }] : []);
-    });
-    await page.route(FORMSPREE_BOOKING_URL, (route, request) => {
-      this.formspreeRequests.push(request.postData() ?? '');
-      const status = this.options.formspreeStatus ?? 200;
-      return json(route, status, status < 300 ? { ok: true } : { error: 'Formspree is down' });
     });
     return this;
   }
@@ -289,43 +269,5 @@ export class BackendMock {
     }
 
     return json(route, 404, { msg: `Mock has no handler for ${request.method()} ${path}` });
-  }
-
-  private async handleBookings(route: Route, request: Request) {
-    const url = new URL(request.url());
-
-    if (request.method() === 'GET') {
-      const select = url.searchParams.get('select');
-      if (select === 'id') {
-        // Availability check right before insert: ?date=eq.<iso>&time_slot=eq.<slot>
-        if (this.options.availabilityCheckDelayMs) {
-          await new Promise((r) => setTimeout(r, this.options.availabilityCheckDelayMs));
-        }
-        const date = url.searchParams.get('date')?.replace(/^eq\./, '');
-        const slot = url.searchParams.get('time_slot')?.replace(/^eq\./, '');
-        const taken =
-          this.options.slotTakenOnSubmit || this.bookings.some((b) => b.date === date && b.time_slot === slot);
-        return json(route, 200, taken ? [{ id: 999 }] : []);
-      }
-      return json(route, 200, this.bookings.map(({ date, time_slot }) => ({ date, time_slot })));
-    }
-
-    if (request.method() === 'POST') {
-      const rows = request.postDataJSON() as BookingRow[];
-      for (const row of rows) {
-        this.insertRequests.push(row);
-        // Behave like a unique index on (date, time_slot).
-        if (this.bookings.some((b) => b.date === row.date && b.time_slot === row.time_slot)) {
-          return json(route, 409, {
-            code: '23505',
-            message: 'duplicate key value violates unique constraint "bookings_date_time_slot_key"',
-          });
-        }
-        this.bookings.push({ ...row, id: this.nextId++ });
-      }
-      return route.fulfill({ status: 201, headers: cors, body: '' });
-    }
-
-    return json(route, 405, { message: 'Method not allowed in mock' });
   }
 }

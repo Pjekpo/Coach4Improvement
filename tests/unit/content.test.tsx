@@ -11,7 +11,7 @@ const root = resolve(__dirname, '../..');
 const publicDir = resolve(root, 'public');
 const SITE = 'https://coach4improvement.co.uk';
 
-// Routes a visitor can land on, from src/App.tsx (auth and booking pages are excluded on purpose).
+// Routes a visitor can land on, from src/App.tsx (auth pages are excluded on purpose).
 const PUBLIC_PAGES = ['/', '/about', '/services', '/resources', '/contact', '/privacy-policy', '/terms-of-service'];
 
 const sitemapUrls = () =>

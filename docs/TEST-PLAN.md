@@ -8,7 +8,7 @@ Add an automated test layer to three live projects so that every change is check
 
 | Product | Stack | What is tested |
 |---|---|---|
-| Coach4Improvement website (this repo) | React, TypeScript, Vite, Supabase, Formspree | Login, sign-up, consultation booking, content and SEO |
+| Coach4Improvement website (this repo) | React, TypeScript, Vite, Supabase, Formspree | Login, sign-up, consultation buttons, the Updates space, content and SEO |
 | [Lead Generation Tool](https://github.com/Pjekpo/lead-generation-tool) | Node.js, Express, Apify | REST API (`/api/*`) |
 | [Vinted Listing Assistant](https://github.com/Pjekpo/Vinted-Listing-assistant) | Python, FastAPI, OpenAI | REST API (`/health`, `/upload`, `/generate-description`) |
 
@@ -16,7 +16,7 @@ Add an automated test layer to three live projects so that every change is check
 
 **In scope**
 
-- Coach4Improvement: log in, log out, sign up, the booking gate (signed out / unverified), the booking flow end to end, slot availability, form validation, error handling when Supabase or Formspree fail, content integrity (articles, sitemap, robots.txt), basic accessibility of the header and auth modal.
+- Coach4Improvement: log in, log out, sign up, consultation buttons that open the contact form, content integrity (articles, sitemap, robots.txt), basic accessibility of the header and auth modal.
 - Lead Generation Tool: health, sources, input validation for lead searches, saved results and CSV export, rate limiting.
 - Vinted Listing Assistant: health and UI, description generation (upload and URL), SSRF guards, upload validation, token auth for remote callers, rate limiting, security headers.
 
@@ -31,8 +31,8 @@ Add an automated test layer to three live projects so that every change is check
 | Level | Tool | Where | What it covers |
 |---|---|---|---|
 | Static analysis | ESLint (typescript-eslint, react-hooks) | `npm run lint` | Unused code, hook mistakes, unsafe patterns |
-| Unit | Vitest | `src/**/*.test.ts`, `tests/unit/` | Booking rules, auth helpers, content and SEO integrity |
-| End to end | Playwright (TypeScript) | `tests/e2e/` | Real browser against a production build; Supabase and Formspree mocked with `page.route` |
+| Unit | Vitest | `src/**/*.test.ts`, `tests/unit/` | Auth helpers, Updates helpers, content and SEO integrity |
+| End to end | Playwright (TypeScript) | `tests/e2e/` | Real browser against a production build; Supabase mocked with `page.route` |
 | API | Postman collections run by Newman | `postman/` in each API repo | Status codes, response bodies, headers, validation, auth, rate limits |
 | Unit (existing) | pytest | Vinted repo `tests/` | Service and security functions |
 
@@ -40,7 +40,7 @@ Test design techniques used: equivalence partitioning and boundary values (`lead
 
 ## 4. Environments and test data
 
-- **Coach4Improvement:** Playwright builds the site with a fake Supabase URL (`http://127.0.0.1:54321`) and serves it with `vite preview`. `tests/e2e/support/backend-mock.ts` stands in for Supabase auth, the `bookings` table and Formspree, and records every request so tests can check exactly what the site sent. The browser clock is fixed per test so dates never drift.
+- **Coach4Improvement:** Playwright builds the site with a fake Supabase URL (`http://127.0.0.1:54321`) and serves it with `vite preview`. `tests/e2e/support/backend-mock.ts` stands in for Supabase auth and the Updates space, and records every request so tests can check exactly what the site sent. The browser clock is fixed per test so dates never drift.
 - **Lead Generation Tool:** `postman/run-api-tests.js` starts throwaway servers with `APIFY_TOKEN` blank, so no paid scrape can start. A fixture (`postman/fixtures/last-run-results.json`) seeds saved results with four leads that cover each filtering rule.
 - **Vinted Listing Assistant:** `postman/run_api_tests.py` starts throwaway servers with `OPENAI_API_KEY` blank (the app then returns its safe stub text), a temporary media folder and a test API token. Remote-access tests call the server on the machine's network address so token checks apply.
 
@@ -73,7 +73,7 @@ Defects are logged as Bugs in the Jira project [QA](https://praiseekpo2.atlassia
 
 | Severity | Meaning |
 |---|---|
-| High | Wrong data saved, or a core journey (booking, login) breaks or misleads the user |
+| High | Wrong data saved, or a core journey (contact, login) breaks or misleads the user |
 | Medium | A feature works incorrectly but there is a workaround, or a security weakness with limited impact |
 | Low | Cosmetic, SEO, accessibility or hygiene issue that does not block a user |
 
@@ -83,12 +83,12 @@ Defects are logged as Bugs in the Jira project [QA](https://praiseekpo2.atlassia
 
 | Suite | Tests | Of which known defects |
 |---|---|---|
-| Coach4Improvement Vitest | 52 | 7 |
-| Coach4Improvement Playwright | 22 | 7 |
+| Coach4Improvement Vitest | 38 | 3 |
+| Coach4Improvement Playwright | 28 | 3 |
 | Lead Generation Tool Newman (CI) | 24 requests, 101 assertions | 3 requests in the defects folder |
 | Vinted Listing Assistant Newman (CI) | 27 requests, 88 assertions | 1 request in the defects folder |
 
-17 defects were found: 2 High, 6 Medium, 9 Low. 16 are open. DEF-16 was fixed on 4 December 2026 by the Vinted AWS work and confirmed on 8 December, when its check moved into the regression suite. See [`DEFECTS.md`](DEFECTS.md).
+17 defects were found: 2 High, 6 Medium, 9 Low. 11 are open. DEF-01 to DEF-04 and DEF-11 were closed on 25 December 2026, when the unused booking page was removed. DEF-16 was fixed on 4 December 2026 by the Vinted AWS work and confirmed on 8 December, when its check moved into the regression suite. See [`DEFECTS.md`](DEFECTS.md).
 
 ## 9. Risks
 

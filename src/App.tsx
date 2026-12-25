@@ -1,9 +1,8 @@
 "use client";
 
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { AuthProvider } from "./auth/AuthProvider";
-import BookingPage from "./pages/BookingPage";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { HomePage } from "./components/HomePage";
@@ -43,9 +42,9 @@ function RoutedApp() {
       <Header />
       <main className="flex-1">
         <Routes>
-          <Route path="/" element={<HomePage onNavigate={handleNavigate} onOpenBooking={() => navigate('/booking')} />} />
+          <Route path="/" element={<HomePage onNavigate={handleNavigate} />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/services" element={<ServicesPage onOpenBooking={() => navigate('/booking')} />} />
+          <Route path="/services" element={<ServicesPage onNavigate={handleNavigate} />} />
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/resources/:slug" element={<ArticlePage />} />
           <Route path="/updates" element={<UpdatesPage />} />
@@ -54,7 +53,8 @@ function RoutedApp() {
           <Route path="/terms-of-service" element={<TermsOfServicePage />} />
           <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path="/auth/set-password" element={<SetPassword />} />
-          <Route path="/booking" element={<BookingPage />} />
+          {/* The booking page was removed. Old links and bookmarks go to the contact form. */}
+          <Route path="/booking" element={<Navigate to="/contact" replace />} />
         </Routes>
       </main>
       <Footer />

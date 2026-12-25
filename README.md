@@ -59,7 +59,7 @@ Every push to `main` runs lint, unit tests and end-to-end tests before the site 
 ```bash
 npm run lint        # ESLint
 npm test            # Vitest unit and content checks
-npm run test:e2e    # Playwright: login, booking and the Updates space in a real browser, Supabase and Formspree mocked
+npm run test:e2e    # Playwright: login, consultation buttons and the Updates space in a real browser, Supabase mocked
 ```
 
 Run `npx playwright install chromium` once before the first E2E run. The test plan is in [docs/TEST-PLAN.md](docs/TEST-PLAN.md) and the defects found are in [docs/DEFECTS.md](docs/DEFECTS.md). Tests named `DEF-xx` describe the correct behaviour for a known defect and are expected to fail until it is fixed.

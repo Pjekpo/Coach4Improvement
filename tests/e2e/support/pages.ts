@@ -31,40 +31,6 @@ export class AuthUi {
   }
 }
 
-/** /booking page. */
-export class BookingUi {
-  constructor(private readonly page: Page) {}
-
-  async open() {
-    await this.page.goto('/booking');
-    await expect(this.page.getByRole('heading', { name: 'Book Your Consultation' })).toBeVisible();
-  }
-
-  day(dayOfMonth: number) {
-    return this.page.getByRole('gridcell', { name: String(dayOfMonth), exact: true });
-  }
-
-  slot(time: string) {
-    return this.page.getByRole('button', { name: new RegExp(`^${time}`) });
-  }
-
-  async fillDetails({
-    name = 'Jane Doe',
-    phone = '+44 7123 456789',
-    service = 'CQC mock inspection',
-    notes = '',
-  } = {}) {
-    await this.page.getByLabel('Full name').fill(name);
-    await this.page.getByLabel('Phone number').fill(phone);
-    await this.page.getByLabel('What service do you need?').fill(service);
-    if (notes) await this.page.getByLabel('Additional information').fill(notes);
-  }
-
-  submitButton() {
-    return this.page.getByRole('button', { name: 'Book consultation' });
-  }
-}
-
 export const toast = (page: Page, text: string | RegExp) =>
   page.locator('[data-sonner-toast]').filter({ hasText: text });
 

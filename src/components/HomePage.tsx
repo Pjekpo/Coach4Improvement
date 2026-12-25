@@ -20,7 +20,6 @@ import { LatestUpdates } from "./LatestUpdates";
 
 interface HomePageProps {
   onNavigate: (page: string) => void;
-  onOpenBooking: () => void;
 }
 
 const services = [
@@ -71,7 +70,7 @@ const partners = [
   { name: "Expert-Led", icon: Star },
 ];
 
-export function HomePage({ onNavigate, onOpenBooking }: HomePageProps) {
+export function HomePage({ onNavigate }: HomePageProps) {
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
 
   const nextTestimonial = () => {
@@ -329,7 +328,7 @@ export function HomePage({ onNavigate, onOpenBooking }: HomePageProps) {
           <div className="flex flex-wrap gap-4 justify-center">
             <Button
               size="lg"
-              onClick={onOpenBooking}
+              onClick={() => onNavigate("contact")}
               className="bg-white text-primary hover:bg-white/90"
             >
               Book Consultation
